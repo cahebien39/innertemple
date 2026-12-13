@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inner temple</title>
 <meta name="claude:search" content="Trang cầu nguyện trực tuyến bằng tiếng Việt với ba góc riêng: Đức Phật, Quan Thế Âm Bồ Tát Vũ Trụ (cầu nguyện ngoài trời dưới bầu trời). Người dùng mở cửa bước vào, dâng hoa, thắp nhang, thắp đèn, thỉnh chuông, chơi âm thanh chuông xoay, ghanta, tingsha, lần chuỗi hạt 108, viết lời nguyện và thanh tẩy bàn thờ. Màu sắc trầm nhã, tượng đơn sắc.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Be+Vietnam+Pro:wght@300;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Be+Vietnam+Pro:wght@300;500&display=swap">
 <style>
 :root{color-scheme:light;--bg:#e5e8e1;--card:#f0f1eb;--ink:#2f3a35;--soft:#66726b;--wood:#6f5c49;--gold:#a88c52;--line:#c3c8bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
  :root[data-theme="blue"]{color-scheme:light;--bg:#eaf1f5;--card:#f5f9fb;--ink:#3d4b56;--soft:#71818d;--wood:#657d8d;--gold:#8daebe;--line:#cbdbe4}
@@ -164,6 +164,7 @@ body.sheet .scene:not(.sky){height:50vh;height:50dvh}
 .pane .tool button{font-size:.7rem;padding:4px 8px;min-height:30px}
 .pane[data-p="chuoi"] svg{display:block;width:auto;height:170px;max-width:100%;margin:0 auto}
 .pane[data-p="chuoi"] p{margin:2px 0}.pane[data-p="chuoi"] .row{margin:2px 0}.pane[data-p="chuoi"] button:not(:has(svg)){padding:5px 12px;font-size:.76rem;min-height:30px}
+#app h1{text-transform:uppercase;font-weight:400}
 </style>
 </head>
 <body>
@@ -381,8 +382,8 @@ ${mala()}${tools()}
 <div class="dock"><div id="clean" class="panel" hidden><b>Thanh tẩy góc nguyện</b><p>Lần gần nhất: ${days?days+" ngày trước":"hôm nay"}</p><div class="row">${btn("deep",k==="vu-tru"?"Lau dọn chi tiết":"Lau tượng và dọn chi tiết")}${btn("c:smoke","Xông trầm")}${btn("c:all","Dọn mới toàn bộ")}</div></div><button class="fab${days>=7?" due":""}" data-a="fab" aria-label="Thanh tẩy góc nguyện" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 4q7 8 7 11.500a7 6.500 0 0 1-14 0Q3 12 10 4ZM19 2v7M15.500 5.500h7"/></svg></button></div>`}
 else if(k==="chon")app.innerHTML=`<h2>Bạn muốn cầu nguyện ở đâu?</h2><p>Inner temple là góc tĩnh lặng trên điện thoại. Chọn một không gian, dành vài phút thở chậm, dâng hoa, lần chuỗi và gửi lời nguyện.</p>${Object.entries(ROOMS).map(([i,v])=>`<button class="choice" data-a="go:${i}"><b>${v.n}</b>${v.s}</button>`).join("")}<details class="tools-fold info"><summary>Hướng dẫn cầu nguyện</summary><ol><li>Ngồi thoải mái, hít thở chậm 3 lần.</li><li>Chọn không gian. Nếu muốn, dâng hoa, thắp đèn, thắp nhang.</li><li>Niệm danh hiệu hoặc lần chuỗi, giữ tâm vào từng tiếng.</li><li>Nói lời biết ơn, điều sám hối và điều mong lành.</li><li>Hồi hướng: nguyện cho mình và mọi người được bình an.</li></ol></details>
 <details class="tools-fold info"><summary>Đọc kinh, tìm hiểu Phật giáo</summary><ul>${[["kinhnikaya.org","Kinh Nikaya tiếng Việt"],["suttacentral.net","Kinh tạng đối chiếu nhiều ngôn ngữ"],["budsas.net","BuddhaSasana: kinh và bài học Phật"]].map(([u,d])=>`<li><a href="https://${u}" target="_blank" rel="noopener noreferrer"><b>${u}</b><span>${d}</span></a></li>`).join("")}</ul></details>
-<div class="row">${btn("go:","Trở ra cửa")}</div>`;
-else app.innerHTML=`<h1>Inner temple</h1><div class="door" id="door"><div class="leaf l"></div><div class="leaf r"></div></div><div class="row">${btn("enter","Mở cửa bước vào")}</div>`;
+<div class="row">${btn("go:","Ra Về")}</div>`;
+else app.innerHTML=`<h1>Inner temple</h1><div class="door" id="door"><div class="leaf l"></div><div class="leaf r"></div></div><div class="row">${btn("enter","Vào Đền")}</div>`;
 const saved=localStorage.getItem("innerTheme"),theme=["yellow","green"].includes(saved)?saved:"blue";
 document.documentElement.dataset.theme=theme;
 app.insertAdjacentHTML("afterbegin",`<div class="theme-wrap"><button data-a="themes" aria-label="Chọn màu" aria-expanded="false">${ico('<path d="M12 3a9 9 0 1 0 0 18q3 0 1.500-3t2.500-3h2q3 0 3-3a9 9 0 0 0-9-9Z"/><path d="M7.500 11h.01M10 7h.01M15 7.500h.01"/>')}</button><div class="theme-pop" hidden>${[["blue","Xanh lam"],["yellow","Vàng"],["green","Xanh lá"]].map(([v,n])=>btn("theme:"+v,n,theme===v)).join("")}</div></div>`);
